@@ -6,10 +6,11 @@ public static class BlockedUserChecker
 {
     public static int CountBlocked(List<int> blockedIds, int[] requestIds)
     {
+        var lookup = new HashSet<int>(blockedIds);
         var blocked = 0;
         foreach (var id in requestIds)
         {
-            if (blockedIds.Contains(id))
+            if (lookup.Contains(id))
                 blocked++;
         }
         return blocked;
