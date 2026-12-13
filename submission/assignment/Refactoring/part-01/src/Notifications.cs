@@ -1,47 +1,26 @@
 namespace RefactoringLab;
 
-public class Notification
+public interface IChannel
 {
-    public virtual void Send(string to, string message) =>
-        Console.WriteLine($"notify {to}: {message}");
+    string Name { get; }
 }
 
-public class EmailNotification : Notification
+public class EmailChannel : IChannel
 {
-    public override void Send(string to, string message) =>
-        Console.WriteLine($"[email] {to}: {message}");
+    public string Name => "email";
 }
 
-public class SmsNotification : Notification
+public class SmsChannel : IChannel
 {
-    public override void Send(string to, string message) =>
-        Console.WriteLine($"[sms] {to}: {message}");
+    public string Name => "sms";
 }
 
-public class UrgentEmailNotification : EmailNotification
+public class Notification(IChannel channel)
 {
-    public override void Send(string to, string message) =>
-        base.Send(to, $"[URGENT] {message}");
-}
-
-public class UrgentSmsNotification : SmsNotification
-{
-    public override void Send(string to, string message) =>
-        base.Send(to, $"[URGENT] {message}");
-}
-
-public class UrgentScheduledEmailNotification : UrgentEmailNotification
-{
-    public DateTime SendAt { get; set; }
-
-    public override void Send(string to, string message) =>
-        Console.WriteLine($"[email scheduled {SendAt:g}] {to}: [URGENT] {message}");
-}
-
-public class UrgentScheduledSmsNotification : UrgentSmsNotification
-{
-    public DateTime SendAt { get; set; }
-
-    public override void Send(string to, string message) =>
-        Console.WriteLine($"[sms scheduled {SendAt:g}] {to}: [URGENT] {message}");
+    public void Send(string to, string message, bool urgent = false, DateTime? sendAt = null)
+    {
+        var schedule = sendAt.HasValue ? $" scheduled {sendAt:g}" : "";
+        var prefix = urgent ? "[URGENT] " : "";
+        Console.WriteLine($"[{channel.Name}{schedule}] {to}: {prefix}{message}");
+    }
 }

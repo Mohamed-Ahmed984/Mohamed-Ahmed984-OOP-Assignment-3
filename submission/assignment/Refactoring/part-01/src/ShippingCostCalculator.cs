@@ -1,19 +1,26 @@
 namespace RefactoringLab;
 
+public interface ICarrier
+{
+    decimal Cost(decimal weightKg);
+}
+
+public class Aramex : ICarrier
+{
+    public decimal Cost(decimal weightKg) => weightKg * 12m;
+}
+
+public class FedEx : ICarrier
+{
+    public decimal Cost(decimal weightKg) => weightKg * 15m;
+}
+
+public class DHL : ICarrier
+{
+    public decimal Cost(decimal weightKg) => weightKg * 18m;
+}
+
 public class ShippingCostCalculator
 {
-    public decimal Calculate(string carrier, decimal weightKg)
-    {
-        switch (carrier)
-        {
-            case "Aramex":
-                return weightKg * 12m;
-            case "FedEx":
-                return weightKg * 15m;
-            case "DHL":
-                return weightKg * 18m;
-            default:
-                throw new ArgumentException($"Unknown carrier: {carrier}");
-        }
-    }
+    public decimal Calculate(ICarrier carrier, decimal weightKg) => carrier.Cost(weightKg);
 }
