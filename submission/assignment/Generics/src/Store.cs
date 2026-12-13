@@ -1,26 +1,16 @@
 public class Store<T> where T : IHasId
 {
-    private readonly List<T> items = new();
+    private readonly Dictionary<int, T> items = new();
 
-    public void Add(T item) => items.Add(item);
-
-    public T? GetById(int id)
+    public void Add(T item)
     {
-        foreach (var item in items)
-            if (item.Id == id)
-                return item;
-        return default;
+        if (!items.TryAdd(item.Id, item))
+            throw new ArgumentException($"Id {item.Id} already exists.");
     }
 
-    public IEnumerable<T> GetAll() => items;
+    public T? GetById(int id) => items.TryGetValue(id, out var item) ? item : default;
 
-    public void Remove(int id)
-    {
-        foreach (var item in items)
-            if (item.Id == id)
-            {
-                items.Remove(item);
-                return;
-            }
-    }
+    public IEnumerable<T> GetAll() => items.Values;
+
+    public void Remove(int id) => items.Remove(id);
 }
