@@ -1,2 +1,5 @@
-# Mohamed-Ahmed984-OOP-Assignment-3
-Assignment repo for assignment/1-7 (OOP Assignment 3)
+# OOP Assignment 3
+
+Mohamed Ahmed · Backend .NET
+
+Run `dotnet run` in each project under `submission/assignment` using .NET 10.
